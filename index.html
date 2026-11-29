@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<!-- tesla-card V13 -->
+<!-- tesla-card V14 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>John Meyers (JD)</title>
@@ -134,7 +134,7 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 }
 #screen-bio{touch-action:pan-y}
 
-/* V13 Uber Nights carousel */
+/* V14 Uber Nights: palette, line chart, tonight progress */
 .cta-uber{background:var(--btn);color:var(--text);border:1px solid var(--btn-line);box-shadow:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .footer-btns{display:flex;gap:clamp(10px,2vmin,16px);align-items:center}
 #screen-uber{touch-action:pan-y}
@@ -147,7 +147,12 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 .u-caption{font-size:clamp(12.5px,2.2vmin,16px);color:var(--faint);line-height:1.4;margin-top:clamp(12px,2.4vmin,20px)}
 .u-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vmin,18px);margin-top:clamp(20px,4vmin,34px)}
 .u-tile{background:var(--btn);border:1px solid var(--btn-line);border-radius:clamp(13px,2.2vmin,18px);padding:clamp(14px,2.6vmin,22px) clamp(10px,1.8vmin,16px);display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.u-tile-num{font-size:clamp(30px,6vmin,46px);font-weight:700;letter-spacing:-.01em;color:var(--accent)}
+.u-tile-num{font-size:clamp(30px,6vmin,46px);font-weight:700;letter-spacing:-.01em}
+.pal-sky{color:#38bdf8}.pal-violet{color:#a78bfa}.pal-amber{color:#f59e0b}.pal-green{color:#34d399}
+:root[data-theme="light"] .pal-sky{color:#0284c7}
+:root[data-theme="light"] .pal-violet{color:#7c3aed}
+:root[data-theme="light"] .pal-amber{color:#d97706}
+:root[data-theme="light"] .pal-green{color:#059669}
 .u-tile-label{font-size:clamp(12.5px,2.2vmin,16px);color:var(--muted);line-height:1.3}
 .u-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(10px,2vmin,16px)}
 .u-arrow{font-size:clamp(26px,5vmin,38px);line-height:1;font-weight:600;color:var(--text);background:var(--btn);border:1px solid var(--btn-line);border-radius:50%;width:clamp(48px,9vmin,64px);height:clamp(48px,9vmin,64px);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -157,37 +162,50 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 .u-heat-h{font-size:clamp(11px,1.9vmin,14px);font-weight:700;color:var(--faint);text-align:center;align-self:end;padding-bottom:2px}
 .u-heat-corner{}
 .u-heat-rowlabel{font-size:clamp(14px,2.4vmin,18px);font-weight:700;display:flex;align-items:center}
-.u-cell{border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,2.5vmin,19px);font-weight:700;min-height:clamp(40px,8.4vmin,58px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.u-cell{border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,2.5vmin,19px);font-weight:700;min-height:clamp(40px,8.4vmin,58px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .u-cell-dim{background:transparent;border:1px dashed var(--btn-line);color:var(--faint);text-shadow:none}
-.u-bars{display:flex;flex-direction:column;gap:clamp(7px,1.5vmin,12px)}
-.u-bar{display:grid;grid-template-columns:168px 1fr 62px;align-items:center;gap:clamp(10px,2vmin,16px)}
-.u-bar-label{font-size:clamp(14.5px,2.6vmin,19px);font-weight:600;text-align:right;line-height:1.15}
-.u-bar-track{height:clamp(20px,4vmin,30px);background:var(--btn);border:1px solid var(--btn-line);border-radius:8px;overflow:hidden}
-.u-bar-fill{display:block;height:100%;background:linear-gradient(90deg,hsla(var(--h),72%,36%,.9),hsl(var(--h),82%,55%));border-radius:8px}
-.u-bar-val{font-size:clamp(16px,3vmin,22px);font-weight:700;color:var(--accent)}
-.u-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vmin,40px)}
-.u-cols .u-bar{grid-template-columns:52px 1fr 56px}
-.u-chips{display:flex;gap:clamp(10px,2vmin,16px);flex-wrap:wrap;margin-top:clamp(14px,2.8vmin,22px)}
-.u-chip{font-size:clamp(13.5px,2.4vmin,17.5px);color:var(--muted);background:var(--btn);border:1px solid var(--btn-line);border-radius:999px;padding:clamp(8px,1.6vmin,12px) clamp(14px,2.6vmin,20px)}
-.u-chip b{color:var(--text)}
 .u-matrix{display:grid;grid-template-columns:150px repeat(4,1fr);gap:5px;align-items:stretch}
 .u-matrix-rowlabel{font-size:clamp(14px,2.4vmin,18px);font-weight:700;display:flex;align-items:center;line-height:1.2}
-.u-mx-cell{border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:clamp(52px,10.5vmin,72px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.u-mx-cell{border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:clamp(52px,10.5vmin,72px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .u-mx-cell.u-cell-dim{text-shadow:none}
 .u-mx-val{font-size:clamp(17px,3.2vmin,24px);font-weight:700}
-.u-mx-n{font-size:clamp(10.5px,1.8vmin,13px);opacity:.85}
+.u-mx-n{font-size:clamp(10.5px,1.8vmin,13px);opacity:.9}
+.u-line{width:100%;height:auto;display:block}
+.u-grid{stroke:var(--btn-line);stroke-width:1}
+.u-axis{fill:var(--faint);font-size:13.5px;font-weight:600}
+.u-peak{fill:#f87171;font-size:16px;font-weight:800}
+:root[data-theme="light"] .u-peak{fill:#dc2626}
+.u-legend{display:flex;gap:clamp(16px,3.4vmin,28px);justify-content:center;margin-top:2px}
+.u-leg{display:flex;align-items:center;gap:8px;font-size:clamp(13.5px,2.4vmin,17px);font-weight:600;color:var(--muted)}
+.u-leg-dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.u2-readouts{display:flex;gap:clamp(22px,5vmin,44px);margin-bottom:clamp(16px,3.2vmin,26px)}
+.u2-read{display:flex;flex-direction:column;gap:2px}
+.u2-read-num{font-size:clamp(28px,5.6vmin,42px);font-weight:700;letter-spacing:-.01em}
+.u2-read-label{font-size:clamp(12px,2.1vmin,15.5px);color:var(--faint);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.u2-wrap{position:relative;padding-top:30px}
+.u2-bar{display:flex;gap:4px}
+.u2-seg{flex:1;height:clamp(52px,11vmin,76px);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:clamp(13.5px,2.4vmin,18px);text-shadow:0 1px 6px rgba(0,0,0,.4);transition:filter .4s ease}
+.u2-seg.past{filter:saturate(.35) brightness(.72)}
+.u2-seg.now{outline:3px solid #fff;outline-offset:-1px;box-shadow:0 0 0 5px rgba(255,255,255,.22)}
+:root[data-theme="light"] .u2-seg.now{outline-color:#17171a;box-shadow:0 0 0 5px rgba(23,23,26,.18)}
+.u2-now{position:absolute;top:0;bottom:0;width:0;pointer-events:none}
+.u2-now:before{content:"";position:absolute;top:25px;left:-1.5px;width:3px;height:calc(100% - 20px);background:#fff;border-radius:2px;box-shadow:0 0 8px rgba(0,0,0,.45)}
+:root[data-theme="light"] .u2-now:before{background:#17171a}
+.u2-now-label{position:absolute;top:0;left:0;transform:translateX(-50%);font-size:clamp(11.5px,2vmin,14.5px);font-weight:800;letter-spacing:.08em;color:var(--text);white-space:nowrap}
+.u2-hours{display:flex;gap:4px;margin-top:6px}
+.u2-hours span{flex:1;text-align:center;font-size:clamp(10.5px,1.8vmin,13px);font-weight:700;color:var(--faint)}
 .u-checks{display:flex;flex-direction:column;gap:clamp(9px,1.8vmin,14px)}
 .u-check{display:flex;align-items:center;gap:clamp(12px,2.4vmin,18px);background:var(--btn);border:1px solid var(--btn-line);border-radius:clamp(13px,2.2vmin,18px);padding:clamp(11px,2.2vmin,17px) clamp(14px,2.6vmin,20px)}
 .u-check-mark{flex:none;font-size:clamp(12px,2vmin,15px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:7px 14px;color:#fff}
 .u-yes{background:hsl(142,62%,34%)}
-.u-no{background:hsla(var(--h),72%,42%,.9)}
+.u-no{background:hsl(4,72%,46%)}
 .u-check-text{font-size:clamp(15.5px,2.8vmin,20.5px);line-height:1.3}
 @media (max-height:700px){
 .u-cell{min-height:38px}
 .u-mx-cell{min-height:48px}
-.u-bar-track{height:20px}
 .u-tiles{margin-top:14px}
 .u-tile{padding:10px}
+.u2-seg{height:48px}
 }
 @media (max-height:560px){
 .u-h{font-size:clamp(24px,5.8vmin,34px);margin-bottom:8px}
@@ -195,8 +213,8 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 .u-check{padding:7px 12px}
 .u-check-text{font-size:14.5px;line-height:1.25}
 .u-caption{margin-top:8px;font-size:12px}
-.u-bars{gap:6px}
-.u-bar-track{height:17px}
+.u2-seg{height:40px}
+.u2-readouts{margin-bottom:10px}
 }
 </style>
 </head>
@@ -281,6 +299,7 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
   </section>
 
 
+
   <section class="screen" id="screen-uber">
     <button class="back" id="to-bio-3">&lsaquo; Back</button>
     <div class="u-viewport" id="u-viewport">
@@ -290,15 +309,15 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
       <div class="u-title">Is it busy tonight?</div>
       <div class="u-sub">What 139 weekend nights of driving actually say — Fri &amp; Sat nights, Jan 2022 to Nov 2026.</div>
       <div class="u-tiles">
-        <div class="u-tile"><span class="u-tile-num">139</span><span class="u-tile-label">weekend nights tracked</span></div>
-        <div class="u-tile"><span class="u-tile-num">1.75</span><span class="u-tile-label">avg trips per hour online</span></div>
-        <div class="u-tile"><span class="u-tile-num">2.55</span><span class="u-tile-label">peak — Saturday, 1 AM</span></div>
-        <div class="u-tile"><span class="u-tile-num">81%</span><span class="u-tile-label">of rides are local (≤ 3 mi)</span></div>
+        <div class="u-tile"><span class="u-tile-num pal-sky">139</span><span class="u-tile-label">weekend nights tracked</span></div>
+        <div class="u-tile"><span class="u-tile-num pal-violet">1.75</span><span class="u-tile-label">avg trips per hour online</span></div>
+        <div class="u-tile"><span class="u-tile-num pal-amber">2.55</span><span class="u-tile-label">peak — Saturday, 1 AM</span></div>
+        <div class="u-tile"><span class="u-tile-num pal-green">81%</span><span class="u-tile-label">of rides are local (≤ 3 mi)</span></div>
       </div>
-      <div class="u-caption">Swipe or tap the arrows — when it's busy, when it's dead, and why.</div>
+      <div class="u-caption">Blue is slow, red is the rush. Swipe or tap the arrows.</div>
     </div>
     <div class="u-slide">
-      <div class="kicker">The Heat Map</div>
+      <div class="kicker">The Weekend Heat Map</div>
       <div class="u-h">The night heats up late</div>
       <div class="u-heat">
 <div class="u-heat-corner"></div>
@@ -313,95 +332,57 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 <div class="u-heat-h">2 AM</div>
 <div class="u-heat-h">3 AM</div>
 <div class="u-heat-rowlabel">Thu</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.19)">0.34</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.20)">0.38</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.28)">0.62</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.26)">0.58</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.31)">0.72</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.35)">0.83</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.43)">1.07</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.48)">1.22</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.15)">0.24</div>
-<div class="u-cell u-cell-dim" style="">0.00*</div>
+<div class="u-cell" style="background:hsl(189,68%,33%)">0.34</div>
+<div class="u-cell" style="background:hsl(186,69%,34%)">0.38</div>
+<div class="u-cell" style="background:hsl(167,71%,36%)">0.62</div>
+<div class="u-cell" style="background:hsl(171,71%,35%)">0.58</div>
+<div class="u-cell" style="background:hsl(160,72%,37%)">0.72</div>
+<div class="u-cell" style="background:hsl(151,73%,38%)">0.83</div>
+<div class="u-cell" style="background:hsl(133,75%,40%)">1.07</div>
+<div class="u-cell" style="background:hsl(121,77%,41%)">1.22</div>
+<div class="u-cell" style="background:hsl(196,67%,32%)">0.24</div>
+<div class="u-cell u-cell-dim">0.00*</div>
 <div class="u-heat-rowlabel">Fri</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.51)">1.30</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.31)">0.71</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.26)">0.57</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.34)">0.79</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.55)">1.42</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.59)">1.55</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.53)">1.37</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.82)">2.21</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.63)">1.65</div>
-<div class="u-cell u-cell-dim" style="">0.44*</div>
+<div class="u-cell" style="background:hsl(115,78%,42%)">1.30</div>
+<div class="u-cell" style="background:hsl(160,72%,37%)">0.71</div>
+<div class="u-cell" style="background:hsl(171,71%,35%)">0.57</div>
+<div class="u-cell" style="background:hsl(154,73%,37%)">0.79</div>
+<div class="u-cell" style="background:hsl(106,79%,43%)">1.42</div>
+<div class="u-cell" style="background:hsl(96,80%,44%)">1.55</div>
+<div class="u-cell" style="background:hsl(110,78%,43%)">1.37</div>
+<div class="u-cell" style="background:hsl(45,86%,50%)">2.21</div>
+<div class="u-cell" style="background:hsl(88,81%,45%)">1.65</div>
+<div class="u-cell u-cell-dim">0.44*</div>
 <div class="u-heat-rowlabel">Sat</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.40)">0.99</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.20)">0.37</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.35)">0.84</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.34)">0.79</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.47)">1.19</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.65)">1.72</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.61)">1.60</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.93)">2.55</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.52)">1.33</div>
-<div class="u-cell" style="background:hsla(var(--h),82%,52%,0.37)">0.90</div>
+<div class="u-cell" style="background:hsl(139,75%,39%)">0.99</div>
+<div class="u-cell" style="background:hsl(186,69%,33%)">0.37</div>
+<div class="u-cell" style="background:hsl(151,73%,38%)">0.84</div>
+<div class="u-cell" style="background:hsl(154,73%,37%)">0.79</div>
+<div class="u-cell" style="background:hsl(123,76%,41%)">1.19</div>
+<div class="u-cell" style="background:hsl(82,82%,46%)">1.72</div>
+<div class="u-cell" style="background:hsl(92,80%,45%)">1.60</div>
+<div class="u-cell" style="background:hsl(19,90%,54%)">2.55</div>
+<div class="u-cell" style="background:hsl(112,78%,42%)">1.33</div>
+<div class="u-cell" style="background:hsl(146,74%,38%)">0.90</div>
 </div>
-      <div class="u-caption">Trips per hour online, Thu–Sat, 6 PM–3 AM. Everything tilts toward 1 AM. * Too few hours online to rate.</div>
+      <div class="u-caption">Trips per hour online, Thu–Sat, 6 PM–3 AM. Everything tilts toward 1 AM — the run-up to the 2 AM bar close. * Too few hours online to rate.</div>
     </div>
     <div class="u-slide">
-      <div class="kicker">Best Hours</div>
-      <div class="u-h">1 AM is the rush</div>
-      <div class="u-bars"><div class="u-bar"><span class="u-bar-label">Sat · 1 AM</span><span class="u-bar-track"><span class="u-bar-fill" style="width:98.2%"></span></span><span class="u-bar-val">2.55</span></div>
-<div class="u-bar"><span class="u-bar-label">Fri · 1 AM</span><span class="u-bar-track"><span class="u-bar-fill" style="width:85.0%"></span></span><span class="u-bar-val">2.21</span></div>
-<div class="u-bar"><span class="u-bar-label">Sat · 11 PM</span><span class="u-bar-track"><span class="u-bar-fill" style="width:66.3%"></span></span><span class="u-bar-val">1.72</span></div>
-<div class="u-bar"><span class="u-bar-label">Fri · 2 AM</span><span class="u-bar-track"><span class="u-bar-fill" style="width:63.6%"></span></span><span class="u-bar-val">1.65</span></div>
-<div class="u-bar"><span class="u-bar-label">Sat · 12 AM</span><span class="u-bar-track"><span class="u-bar-fill" style="width:61.6%"></span></span><span class="u-bar-val">1.60</span></div>
-<div class="u-bar"><span class="u-bar-label">Fri · 11 PM</span><span class="u-bar-track"><span class="u-bar-fill" style="width:59.5%"></span></span><span class="u-bar-val">1.55</span></div></div>
-      <div class="u-caption">Top Friday / Saturday hours, trips per hour online. Be online 11 PM–2 AM — the run-up to the 2 AM bar close.</div>
+      <div class="kicker">The Shape of the Night</div>
+      <div class="u-h">Two lines, one rush</div>
+      <svg class="u-line" viewBox="0 0 940 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<polygon points="46,266 46,177 144,232 242,191 339,195 437,159 535,111 633,122 730,36 828,146 926,185 926,266" fill="rgba(56,189,248,.13)"/>
+<line x1="46" y1="266" x2="926" y2="266" class="u-grid"/><text x="38" y="270" class="u-axis" text-anchor="end">0</text><line x1="46" y1="176" x2="926" y2="176" class="u-grid"/><text x="38" y="180" class="u-axis" text-anchor="end">1</text><line x1="46" y1="86" x2="926" y2="86" class="u-grid"/><text x="38" y="90" class="u-axis" text-anchor="end">2</text><text x="46" y="290" class="u-axis" text-anchor="middle">6 PM</text><text x="144" y="290" class="u-axis" text-anchor="middle">7 PM</text><text x="242" y="290" class="u-axis" text-anchor="middle">8 PM</text><text x="339" y="290" class="u-axis" text-anchor="middle">9 PM</text><text x="437" y="290" class="u-axis" text-anchor="middle">10 PM</text><text x="535" y="290" class="u-axis" text-anchor="middle">11 PM</text><text x="633" y="290" class="u-axis" text-anchor="middle">12 AM</text><text x="730" y="290" class="u-axis" text-anchor="middle">1 AM</text><text x="828" y="290" class="u-axis" text-anchor="middle">2 AM</text><text x="926" y="290" class="u-axis" text-anchor="middle">3 AM</text>
+<polyline points="46,149 144,202 242,214 339,195 437,138 535,127 633,143 730,67 828,117 926,226" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="46,177 144,232 242,191 339,195 437,159 535,111 633,122 730,36 828,146 926,185" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="730" cy="36" r="7" fill="#f87171" stroke="#fff" stroke-width="2.5"/>
+<text x="730" y="20" class="u-peak" text-anchor="middle">Sat 1 AM · 2.55</text>
+</svg>
+<div class="u-legend"><span class="u-leg"><span class="u-leg-dot" style="background:#38bdf8"></span>Saturday</span><span class="u-leg"><span class="u-leg-dot" style="background:#f59e0b"></span>Friday</span></div>
+      <div class="u-caption">Friday and Saturday climb the same hill all night and peak together at 1 AM. Saturday just runs a little hotter.</div>
     </div>
     <div class="u-slide">
-      <div class="kicker">School Calendar</div>
-      <div class="u-h">School is the engine</div>
-      <div class="u-bars"><div class="u-bar"><span class="u-bar-label">Halloween*</span><span class="u-bar-track"><span class="u-bar-fill" style="width:100.0%"></span></span><span class="u-bar-val">2.61</span></div>
-<div class="u-bar"><span class="u-bar-label">Spring semester</span><span class="u-bar-track"><span class="u-bar-fill" style="width:82.9%"></span></span><span class="u-bar-val">2.16</span></div>
-<div class="u-bar"><span class="u-bar-label">Mid-March break*</span><span class="u-bar-track"><span class="u-bar-fill" style="width:73.5%"></span></span><span class="u-bar-val">1.92</span></div>
-<div class="u-bar"><span class="u-bar-label">Fall semester</span><span class="u-bar-track"><span class="u-bar-fill" style="width:55.4%"></span></span><span class="u-bar-val">1.45</span></div>
-<div class="u-bar"><span class="u-bar-label">Winter break*</span><span class="u-bar-track"><span class="u-bar-fill" style="width:47.2%"></span></span><span class="u-bar-val">1.23</span></div>
-<div class="u-bar"><span class="u-bar-label">Thanksgiving*</span><span class="u-bar-track"><span class="u-bar-fill" style="width:45.4%"></span></span><span class="u-bar-val">1.19</span></div>
-<div class="u-bar"><span class="u-bar-label">Summer</span><span class="u-bar-track"><span class="u-bar-fill" style="width:32.8%"></span></span><span class="u-bar-val">0.86</span></div></div>
-      <div class="u-caption">Spring semester runs about 1.5× fall; summer is the floor. * Small sample (under 10 nights) — a hint, not a fact.</div>
-    </div>
-    <div class="u-slide">
-      <div class="kicker">The Year in Rides</div>
-      <div class="u-h">Peak season: January to April</div>
-      <div class="u-cols"><div class="u-bars"><div class="u-bar"><span class="u-bar-label">Jan</span><span class="u-bar-track"><span class="u-bar-fill" style="width:94.6%"></span></span><span class="u-bar-val">2.13</span></div>
-<div class="u-bar"><span class="u-bar-label">Feb</span><span class="u-bar-track"><span class="u-bar-fill" style="width:91.2%"></span></span><span class="u-bar-val">2.05</span></div>
-<div class="u-bar"><span class="u-bar-label">Mar</span><span class="u-bar-track"><span class="u-bar-fill" style="width:98.7%"></span></span><span class="u-bar-val">2.22</span></div>
-<div class="u-bar"><span class="u-bar-label">Apr</span><span class="u-bar-track"><span class="u-bar-fill" style="width:99.6%"></span></span><span class="u-bar-val">2.24</span></div>
-<div class="u-bar"><span class="u-bar-label">May</span><span class="u-bar-track"><span class="u-bar-fill" style="width:41.4%"></span></span><span class="u-bar-val">0.93</span></div>
-<div class="u-bar"><span class="u-bar-label">Jun*</span><span class="u-bar-track"><span class="u-bar-fill" style="width:51.5%"></span></span><span class="u-bar-val">1.16</span></div></div><div class="u-bars"><div class="u-bar"><span class="u-bar-label">Jul*</span><span class="u-bar-track"><span class="u-bar-fill" style="width:2.0%"></span></span><span class="u-bar-val">0.00</span></div>
-<div class="u-bar"><span class="u-bar-label">Aug</span><span class="u-bar-track"><span class="u-bar-fill" style="width:34.0%"></span></span><span class="u-bar-val">0.76</span></div>
-<div class="u-bar"><span class="u-bar-label">Sep</span><span class="u-bar-track"><span class="u-bar-fill" style="width:48.6%"></span></span><span class="u-bar-val">1.09</span></div>
-<div class="u-bar"><span class="u-bar-label">Oct</span><span class="u-bar-track"><span class="u-bar-fill" style="width:59.6%"></span></span><span class="u-bar-val">1.34</span></div>
-<div class="u-bar"><span class="u-bar-label">Nov</span><span class="u-bar-track"><span class="u-bar-fill" style="width:62.0%"></span></span><span class="u-bar-val">1.39</span></div>
-<div class="u-bar"><span class="u-bar-label">Dec</span><span class="u-bar-track"><span class="u-bar-fill" style="width:89.5%"></span></span><span class="u-bar-val">2.01</span></div></div></div>
-      <div class="u-caption">Trips per hour online by month. The spring-semester months tower over late summer — August is the floor.</div>
-    </div>
-    <div class="u-slide">
-      <div class="kicker">Weather</div>
-      <div class="u-h">Cold nights, busy nights</div>
-      <div class="u-bars"><div class="u-bar"><span class="u-bar-label">Below 20°F</span><span class="u-bar-track"><span class="u-bar-fill" style="width:87.5%"></span></span><span class="u-bar-val">1.99</span></div>
-<div class="u-bar"><span class="u-bar-label">20 to 39°F</span><span class="u-bar-track"><span class="u-bar-fill" style="width:99.7%"></span></span><span class="u-bar-val">2.26</span></div>
-<div class="u-bar"><span class="u-bar-label">40 to 59°F</span><span class="u-bar-track"><span class="u-bar-fill" style="width:53.0%"></span></span><span class="u-bar-val">1.20</span></div>
-<div class="u-bar"><span class="u-bar-label">60°F and up</span><span class="u-bar-track"><span class="u-bar-fill" style="width:41.0%"></span></span><span class="u-bar-val">0.93</span></div></div>
-      <div class="u-chips">
-        <span class="u-chip">Cold vs warm: <b>2.4× busier</b></span>
-        <span class="u-chip">Rain or snow: <b>2.04</b> vs dry <b>1.69</b> — a small lift, weak evidence</span>
-      </div>
-      <div class="u-caption">Average temperature, 10 PM–2 AM. The colder the night, the less anyone wants to walk.</div>
-    </div>
-    <div class="u-slide">
-      <div class="kicker">Semester × Temperature</div>
+      <div class="kicker">The Temperature Heat Map</div>
       <div class="u-h">Cold + spring is the sweet spot</div>
       <div class="u-matrix">
 <div class="u-heat-corner"></div>
@@ -410,32 +391,37 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 <div class="u-heat-h">40 to 59°F</div>
 <div class="u-heat-h">60°F and up</div>
 <div class="u-matrix-rowlabel">Spring semester</div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.76)"><span class="u-mx-val">2.04</span><span class="u-mx-n">17 nights</span></div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.88)"><span class="u-mx-val">2.39</span><span class="u-mx-n">32 nights</span></div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.64)"><span class="u-mx-val">1.69</span><span class="u-mx-n">11 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(58,85%,49%)"><span class="u-mx-val">2.04</span><span class="u-mx-n">17 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(31,88%,52%)"><span class="u-mx-val">2.39</span><span class="u-mx-n">32 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(85,81%,46%)"><span class="u-mx-val">1.69</span><span class="u-mx-n">11 nights</span></div>
 <div class="u-mx-cell u-cell-dim"><span class="u-mx-val">—</span><span class="u-mx-n">no nights</span></div>
 <div class="u-matrix-rowlabel">Fall semester</div>
 <div class="u-mx-cell u-cell-dim"><span class="u-mx-val">3.67*</span><span class="u-mx-n">1 night only</span></div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.78)"><span class="u-mx-val">2.11</span><span class="u-mx-n">13 nights</span></div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.40)"><span class="u-mx-val">0.98</span><span class="u-mx-n">27 nights</span></div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.36)"><span class="u-mx-val">0.86</span><span class="u-mx-n">8 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(53,85%,49%)"><span class="u-mx-val">2.11</span><span class="u-mx-n">13 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(139,74%,39%)"><span class="u-mx-val">0.98</span><span class="u-mx-n">27 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(149,73%,38%)"><span class="u-mx-val">0.86</span><span class="u-mx-n">8 nights</span></div>
 <div class="u-matrix-rowlabel">Breaks and summer</div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.52)"><span class="u-mx-val">1.34</span><span class="u-mx-n">4 nights</span></div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.73)"><span class="u-mx-val">1.96</span><span class="u-mx-n">9 nights</span></div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.41)"><span class="u-mx-val">1.01</span><span class="u-mx-n">7 nights</span></div>
-<div class="u-mx-cell" style="background:hsla(var(--h),82%,52%,0.40)"><span class="u-mx-val">0.98</span><span class="u-mx-n">10 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(112,78%,42%)"><span class="u-mx-val">1.34</span><span class="u-mx-n">4 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(64,84%,48%)"><span class="u-mx-val">1.96</span><span class="u-mx-n">9 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(137,75%,39%)"><span class="u-mx-val">1.01</span><span class="u-mx-n">7 nights</span></div>
+<div class="u-mx-cell" style="background:hsl(139,74%,39%)"><span class="u-mx-val">0.98</span><span class="u-mx-n">10 nights</span></div>
 </div>
-      <div class="u-caption">At the same temperature the semesters run close — part of spring's lead is simply colder nights. * One night only.</div>
+      <div class="u-caption">Trips per hour by school period and temperature (10 PM–2 AM average). At the same temperature the semesters run close — part of spring's lead is colder nights. Cold vs warm overall: 2.4× busier. * One night only.</div>
     </div>
     <div class="u-slide">
-      <div class="kicker">The Trend</div>
-      <div class="u-h">Quieter than it used to be</div>
-      <div class="u-bars"><div class="u-bar"><span class="u-bar-label">2022</span><span class="u-bar-track"><span class="u-bar-fill" style="width:99.9%"></span></span><span class="u-bar-val">2.01</span></div>
-<div class="u-bar"><span class="u-bar-label">2023</span><span class="u-bar-track"><span class="u-bar-fill" style="width:94.3%"></span></span><span class="u-bar-val">1.90</span></div>
-<div class="u-bar"><span class="u-bar-label">2024</span><span class="u-bar-track"><span class="u-bar-fill" style="width:73.6%"></span></span><span class="u-bar-val">1.48</span></div>
-<div class="u-bar"><span class="u-bar-label">2025</span><span class="u-bar-track"><span class="u-bar-fill" style="width:53.6%"></span></span><span class="u-bar-val">1.08</span></div>
-<div class="u-bar"><span class="u-bar-label">2026</span><span class="u-bar-track"><span class="u-bar-fill" style="width:62.4%"></span></span><span class="u-bar-val">1.25</span></div></div>
-      <div class="u-caption">Trips per hour online by year. The pace has eased since 2022 — the data can't say whether that's more drivers or fewer riders.</div>
+      <div class="kicker">Tonight, Live</div>
+      <div class="u-h" id="u2-night-title">Tonight</div>
+      <div class="u2-readouts">
+        <div class="u2-read"><span class="u2-read-num" id="u2-now-num">–</span><span class="u2-read-label" id="u2-now-label">right now</span></div>
+        <div class="u2-read"><span class="u2-read-num" id="u2-peak-num">–</span><span class="u2-read-label" id="u2-peak-label">peak ahead</span></div>
+        <div class="u2-read"><span class="u2-read-num" id="u2-prog-num">–</span><span class="u2-read-label">of the night gone</span></div>
+      </div>
+      <div class="u2-wrap">
+        <div class="u2-bar" id="u2-bar"></div>
+        <div class="u2-now" id="u2-now"><span class="u2-now-label" id="u2-now-time">NOW</span></div>
+      </div>
+      <div class="u2-hours" id="u2-hours"></div>
+      <div class="u-caption" id="u2-caption">Tonight's hours, colored by how busy they usually run.</div>
     </div>
     <div class="u-slide">
       <div class="kicker">The Verdict</div>
@@ -453,10 +439,11 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
     <div class="u-footer">
       <button class="u-arrow" id="u-prev" aria-label="Previous slide">&lsaquo;</button>
       <div class="dots u-dots" id="u-dots"></div>
-      <div class="u-count" id="u-count">1 / 9</div>
+      <div class="u-count" id="u-count">1 / 6</div>
       <button class="u-arrow" id="u-next" aria-label="Next slide">&rsaquo;</button>
     </div>
   </section>
+
 
   <section class="screen" id="screen-settings">
     <button class="back" id="to-bio-2">&lsaquo; Back</button>
@@ -596,12 +583,12 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
     settings.classList.toggle('on',which==='settings');
     uber.classList.toggle('on',which==='uber');
     if(which==='bio'){closeAll(null);clearReset();restartCycle();}
-    if(which==='uber'){restartUberCycle();}
+    if(which==='uber'){clearReset();restartUberCycle();}
   }
   document.getElementById('to-contact').addEventListener('click',function(){showScreen('contact');armReset();});
   document.getElementById('to-bio').addEventListener('click',function(){showScreen('bio');});
   document.getElementById('to-settings').addEventListener('click',function(){showScreen('settings');armReset();});
-  document.getElementById('to-uber').addEventListener('click',function(){showScreen('uber');armReset();});
+  document.getElementById('to-uber').addEventListener('click',function(){showScreen('uber');});
   document.getElementById('to-bio-3').addEventListener('click',function(){showScreen('bio');});
   document.getElementById('to-bio-2').addEventListener('click',function(){showScreen('bio');});
 
@@ -644,7 +631,7 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
   });
   applyShow();
 
-  document.addEventListener('pointerdown',function(){if(contact.classList.contains('on')||settings.classList.contains('on')||uber.classList.contains('on')){armReset();}});
+  document.addEventListener('pointerdown',function(){if(contact.classList.contains('on')||settings.classList.contains('on')){armReset();}});
   var stage=document.querySelector('.stage');
   if(stage){stage.addEventListener('click',function(e){
     if(!document.body.classList.contains('has-open')){return;}
@@ -653,7 +640,8 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
   });}
 
 
-  var uber=uberEl;
+var uber=uberEl;
+  var UBER_HEAT={"Thu": [{"h": 18, "label": "6 PM", "v": 0.342, "color": "hsl(189,68%,33%)"}, {"h": 19, "label": "7 PM", "v": 0.383, "color": "hsl(186,69%,34%)"}, {"h": 20, "label": "8 PM", "v": 0.621, "color": "hsl(167,71%,36%)"}, {"h": 21, "label": "9 PM", "v": 0.576, "color": "hsl(171,71%,35%)"}, {"h": 22, "label": "10 PM", "v": 0.72, "color": "hsl(160,72%,37%)"}, {"h": 23, "label": "11 PM", "v": 0.833, "color": "hsl(151,73%,38%)"}, {"h": 0, "label": "12 AM", "v": 1.069, "color": "hsl(133,75%,40%)"}, {"h": 1, "label": "1 AM", "v": 1.216, "color": "hsl(121,77%,41%)"}, {"h": 2, "label": "2 AM", "v": 0.242, "color": "hsl(196,67%,32%)"}, {"h": 3, "label": "3 AM", "v": 0.0, "color": "hsl(215,65%,30%)"}], "Fri": [{"h": 18, "label": "6 PM", "v": 1.305, "color": "hsl(115,78%,42%)"}, {"h": 19, "label": "7 PM", "v": 0.714, "color": "hsl(160,72%,37%)"}, {"h": 20, "label": "8 PM", "v": 0.575, "color": "hsl(171,71%,35%)"}, {"h": 21, "label": "9 PM", "v": 0.789, "color": "hsl(154,73%,37%)"}, {"h": 22, "label": "10 PM", "v": 1.42, "color": "hsl(106,79%,43%)"}, {"h": 23, "label": "11 PM", "v": 1.548, "color": "hsl(96,80%,44%)"}, {"h": 0, "label": "12 AM", "v": 1.371, "color": "hsl(110,78%,43%)"}, {"h": 1, "label": "1 AM", "v": 2.209, "color": "hsl(45,86%,50%)"}, {"h": 2, "label": "2 AM", "v": 1.654, "color": "hsl(88,81%,45%)"}, {"h": 3, "label": "3 AM", "v": 0.444, "color": "hsl(181,69%,34%)"}], "Sat": [{"h": 18, "label": "6 PM", "v": 0.989, "color": "hsl(139,75%,39%)"}, {"h": 19, "label": "7 PM", "v": 0.374, "color": "hsl(186,69%,33%)"}, {"h": 20, "label": "8 PM", "v": 0.836, "color": "hsl(151,73%,38%)"}, {"h": 21, "label": "9 PM", "v": 0.787, "color": "hsl(154,73%,37%)"}, {"h": 22, "label": "10 PM", "v": 1.193, "color": "hsl(123,76%,41%)"}, {"h": 23, "label": "11 PM", "v": 1.723, "color": "hsl(82,82%,46%)"}, {"h": 0, "label": "12 AM", "v": 1.601, "color": "hsl(92,80%,45%)"}, {"h": 1, "label": "1 AM", "v": 2.554, "color": "hsl(19,90%,54%)"}, {"h": 2, "label": "2 AM", "v": 1.333, "color": "hsl(112,78%,42%)"}, {"h": 3, "label": "3 AM", "v": 0.901, "color": "hsl(146,74%,38%)"}]};
   var uSlides=document.querySelectorAll('#u-viewport .u-slide');
   var uDotsWrap=document.getElementById('u-dots');
   var uCount=document.getElementById('u-count');
@@ -671,6 +659,7 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
     uSlides.forEach(function(s,j){s.classList.toggle('on',j===uCur);});
     uDots.forEach(function(d,j){d.classList.toggle('on',j===uCur);});
     if(uCount){uCount.textContent=(uCur+1)+' / '+uSlides.length;}
+    if(uSlides[uCur]&&uSlides[uCur].querySelector('#u2-bar')){renderTonight();}
   }
   function restartUberCycle(){
     if(uTimer){clearTimeout(uTimer);}
@@ -697,6 +686,97 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
     }
   });
 
+  function fmtClock(d){
+    var h=d.getHours(),m=d.getMinutes(),ap=h>=12?'PM':'AM';h=h%12;if(h===0){h=12;}
+    return h+':'+(m<10?'0':'')+m+' '+ap;
+  }
+  function renderTonight(){
+    var bar=document.getElementById('u2-bar');
+    if(!bar){return;}
+    var now=new Date();
+    var day=now.getDay(); // 0 Sun .. 6 Sat
+    var mins=now.getHours()*60+now.getMinutes();
+    // night-of: before 6 AM belongs to the previous evening
+    var nightDay=day, nm=mins;
+    if(mins<360){nightDay=(day+6)%7;nm=mins+1440;}
+    var NAMES={4:'Thursday',5:'Friday',6:'Saturday'};
+    var KEYS={4:'Thu',5:'Fri',6:'Sat'};
+    var target=null, preview=false;
+    if(nightDay===4||nightDay===5||nightDay===6){target=NAMES[nightDay];}
+    else{target='Friday';preview=true;}
+    var rows=UBER_HEAT[preview?'Fri':KEYS[nightDay]];
+    document.getElementById('u2-night-title').textContent=(preview?'Coming up: Friday night':target+' night')+' — live';
+    bar.innerHTML='';
+    var hoursEl=document.getElementById('u2-hours');
+    hoursEl.innerHTML='';
+    var start=1080, end=1620; // 6 PM .. 3 AM in night minutes
+    rows.forEach(function(r,i){
+      var seg=document.createElement('div');
+      seg.className='u2-seg';
+      seg.style.background=r.color;
+      seg.textContent=r.v.toFixed(2);
+      bar.appendChild(seg);
+      var hl=document.createElement('span');
+      hl.textContent=r.label.replace(' ','\u00a0');
+      hoursEl.appendChild(hl);
+    });
+    var segs=bar.children;
+    var nowEl=document.getElementById('u2-now');
+    var inWindow=nm>=start&&nm<end;
+    var curIdx=-1;
+    if(nm>=start){curIdx=Math.min(9,Math.floor((nm-start)/60));}
+    for(var i=0;i<segs.length;i++){
+      segs[i].classList.toggle('past',!preview&&curIdx>=0&&i<curIdx);
+      segs[i].classList.toggle('now',!preview&&i===curIdx);
+    }
+    if(preview||nm<start){
+      nowEl.style.display='none';
+    }else if(nm>=end){
+      nowEl.style.display='block';
+      nowEl.style.left='100%';
+    }else{
+      nowEl.style.display='block';
+      nowEl.style.left=((nm-start)/(end-start)*100)+'%';
+    }
+    document.getElementById('u2-now-time').textContent='NOW · '+fmtClock(now);
+    var nowNum=document.getElementById('u2-now-num'),nowLbl=document.getElementById('u2-now-label');
+    var peakNum=document.getElementById('u2-peak-num'),peakLbl=document.getElementById('u2-peak-label');
+    var progNum=document.getElementById('u2-prog-num');
+    if(preview){
+      nowNum.textContent='—';
+      nowLbl.textContent='not a weekend night';
+      progNum.textContent='—';
+    }else if(nm<start){
+      nowNum.textContent=rows[0].v.toFixed(2);
+      nowLbl.textContent='at 6 PM, when it starts';
+      progNum.textContent='0%';
+    }else if(nm>=end){
+      nowNum.textContent='—';
+      nowLbl.textContent='the night is over';
+      progNum.textContent='100%';
+    }else{
+      nowNum.textContent=rows[curIdx].v.toFixed(2);
+      nowLbl.textContent='trips/hr right now ('+rows[curIdx].label+')';
+      progNum.textContent=Math.round((nm-start)/(end-start)*100)+'%';
+    }
+    var pk=null;
+    rows.forEach(function(r,i){
+      if(preview||(i>=Math.max(curIdx,0))){if(!pk||r.v>pk.v){pk=r;}}
+    });
+    if(pk&&nm<end){
+      peakNum.textContent=pk.v.toFixed(2);
+      peakLbl.textContent=(preview||nm<start||pk===rows[curIdx])?'peak of the night · '+pk.label:'peak still ahead · '+pk.label;
+    }else{
+      peakNum.textContent='—';
+      peakLbl.textContent='peak has passed';
+    }
+    document.getElementById('u2-caption').textContent=preview
+      ? 'Weekend nights are when it happens — this is the coming Friday, hour by hour.'
+      : 'Tonight hour by hour, colored by how busy each hour usually runs. Dimmed hours are behind you.';
+  }
+  renderTonight();
+  setInterval(function(){if(uber.classList.contains('on')){renderTonight();}},30000);
+
   var h=(window.location.hash||'').toLowerCase();
   var fm=h.match(/^#f(\d{1,2})$/);
   if(fm){var idx=parseInt(fm[1],10)-1;if(idx<factEls.length){setFact(idx);restartCycle();}}
@@ -708,7 +788,7 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
     armReset();
   }
   if(h==='#settings'){showScreen('settings');armReset();}
-  if(h==='#uber'){showScreen('uber');armReset();}
+  if(h==='#uber'){showScreen('uber');}
 })();
 </script>
 </body>
