@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<!-- tesla-card V14 -->
+<!-- tesla-card V15 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>John Meyers (JD)</title>
@@ -134,57 +134,52 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 }
 #screen-bio{touch-action:pan-y}
 
-/* V14 Uber Nights: palette, line chart, tonight progress */
+/* V15 Uber (bare hero graphs) + Home nav + Data trip log */
 .cta-uber{background:var(--btn);color:var(--text);border:1px solid var(--btn-line);box-shadow:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .footer-btns{display:flex;gap:clamp(10px,2vmin,16px);align-items:center}
+#home-btn{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:8px;font-size:clamp(13.5px,2.3vmin,16.5px);font-weight:700;color:var(--text);background:var(--btn);border:1px solid var(--btn-line);border-radius:999px;padding:clamp(9px,1.8vmin,13px) clamp(16px,3vmin,22px);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#home-btn svg{width:clamp(17px,3vmin,21px);height:clamp(17px,3vmin,21px)}
 #screen-uber{touch-action:pan-y}
 .u-viewport{position:relative;flex:1;min-height:0}
 .u-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(26px) scale(.99);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .u-slide.on{opacity:1;transform:none;pointer-events:auto}
-.u-title{font-size:clamp(38px,8vmin,58px);font-weight:700;letter-spacing:-.015em;line-height:1.06;margin-top:clamp(8px,1.6vmin,14px)}
-.u-h{font-size:clamp(28px,5.8vmin,42px);font-weight:700;letter-spacing:-.01em;line-height:1.12;margin:clamp(6px,1.2vmin,10px) 0 clamp(14px,2.6vmin,22px)}
-.u-sub{font-size:clamp(16px,3vmin,22px);color:var(--muted);margin-top:clamp(8px,1.6vmin,14px);line-height:1.35;max-width:62ch}
-.u-caption{font-size:clamp(12.5px,2.2vmin,16px);color:var(--faint);line-height:1.4;margin-top:clamp(12px,2.4vmin,20px)}
-.u-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vmin,18px);margin-top:clamp(20px,4vmin,34px)}
-.u-tile{background:var(--btn);border:1px solid var(--btn-line);border-radius:clamp(13px,2.2vmin,18px);padding:clamp(14px,2.6vmin,22px) clamp(10px,1.8vmin,16px);display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.u-tile-num{font-size:clamp(30px,6vmin,46px);font-weight:700;letter-spacing:-.01em}
-.pal-sky{color:#38bdf8}.pal-violet{color:#a78bfa}.pal-amber{color:#f59e0b}.pal-green{color:#34d399}
-:root[data-theme="light"] .pal-sky{color:#0284c7}
-:root[data-theme="light"] .pal-violet{color:#7c3aed}
-:root[data-theme="light"] .pal-amber{color:#d97706}
-:root[data-theme="light"] .pal-green{color:#059669}
-.u-tile-label{font-size:clamp(12.5px,2.2vmin,16px);color:var(--muted);line-height:1.3}
+.u-slide.bare{justify-content:stretch}
 .u-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(10px,2vmin,16px)}
 .u-arrow{font-size:clamp(26px,5vmin,38px);line-height:1;font-weight:600;color:var(--text);background:var(--btn);border:1px solid var(--btn-line);border-radius:50%;width:clamp(48px,9vmin,64px);height:clamp(48px,9vmin,64px);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .u-dots{justify-content:center;flex:1}
 .u-count{font-size:clamp(13px,2.2vmin,16px);color:var(--faint);font-weight:600;min-width:52px;text-align:center}
-.u-heat{display:grid;grid-template-columns:52px repeat(10,1fr);gap:5px;align-items:stretch}
-.u-heat-h{font-size:clamp(11px,1.9vmin,14px);font-weight:700;color:var(--faint);text-align:center;align-self:end;padding-bottom:2px}
+.u-fill{flex:1;min-height:0}
+.u-heat{display:grid;grid-template-columns:56px repeat(10,1fr);grid-template-rows:auto repeat(3,1fr);gap:6px;align-items:stretch}
+.u-heat-h{font-size:clamp(12px,2.1vmin,15.5px);font-weight:700;color:var(--faint);text-align:center;align-self:end;padding-bottom:3px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.u-band-h svg{width:clamp(19px,3.6vmin,26px);height:clamp(19px,3.6vmin,26px)}
 .u-heat-corner{}
-.u-heat-rowlabel{font-size:clamp(14px,2.4vmin,18px);font-weight:700;display:flex;align-items:center}
-.u-cell{border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,2.5vmin,19px);font-weight:700;min-height:clamp(40px,8.4vmin,58px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.u-heat-rowlabel{font-size:clamp(16px,2.8vmin,21px);font-weight:700;display:flex;align-items:center}
+.u-cell{border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:clamp(17px,3.2vmin,24px);font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .u-cell-dim{background:transparent;border:1px dashed var(--btn-line);color:var(--faint);text-shadow:none}
-.u-matrix{display:grid;grid-template-columns:150px repeat(4,1fr);gap:5px;align-items:stretch}
-.u-matrix-rowlabel{font-size:clamp(14px,2.4vmin,18px);font-weight:700;display:flex;align-items:center;line-height:1.2}
-.u-mx-cell{border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:clamp(52px,10.5vmin,72px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.u-matrix{display:grid;grid-template-columns:172px repeat(4,1fr);grid-template-rows:auto repeat(3,1fr);gap:6px;align-items:stretch}
+.u-matrix-rowlabel{font-size:clamp(13.5px,2.3vmin,17px);font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.2}
+.u-matrix-rowlabel svg{width:clamp(18px,3.4vmin,24px);height:clamp(18px,3.4vmin,24px);flex:none}
+.u-mx-cell{border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .u-mx-cell.u-cell-dim{text-shadow:none}
-.u-mx-val{font-size:clamp(17px,3.2vmin,24px);font-weight:700}
+.u-mx-val{font-size:clamp(18px,3.4vmin,25px);font-weight:700}
 .u-mx-n{font-size:clamp(10.5px,1.8vmin,13px);opacity:.9}
-.u-line{width:100%;height:auto;display:block}
+.u-line{width:100%;flex:1;min-height:0;display:block}
 .u-grid{stroke:var(--btn-line);stroke-width:1}
-.u-axis{fill:var(--faint);font-size:13.5px;font-weight:600}
-.u-peak{fill:#f87171;font-size:16px;font-weight:800}
+.u-axis{fill:var(--faint);font-size:15px;font-weight:600}
+.u-peak{fill:#f87171;font-size:17px;font-weight:800}
 :root[data-theme="light"] .u-peak{fill:#dc2626}
-.u-legend{display:flex;gap:clamp(16px,3.4vmin,28px);justify-content:center;margin-top:2px}
-.u-leg{display:flex;align-items:center;gap:8px;font-size:clamp(13.5px,2.4vmin,17px);font-weight:600;color:var(--muted)}
+#u-line-now line{stroke:#fff;filter:drop-shadow(0 0 5px rgba(0,0,0,.5))}
+:root[data-theme="light"] #u-line-now line{stroke:#17171a}
+#u-line-now-label{fill:var(--text);font-size:15px;font-weight:800;letter-spacing:.08em}
+.u-legend{display:flex;gap:clamp(16px,3.4vmin,28px);justify-content:center;margin-top:4px}
+.u-leg{display:flex;align-items:center;gap:8px;font-size:clamp(14.5px,2.6vmin,18px);font-weight:600;color:var(--muted)}
 .u-leg-dot{width:14px;height:14px;border-radius:50%;display:inline-block}
-.u2-readouts{display:flex;gap:clamp(22px,5vmin,44px);margin-bottom:clamp(16px,3.2vmin,26px)}
-.u2-read{display:flex;flex-direction:column;gap:2px}
-.u2-read-num{font-size:clamp(28px,5.6vmin,42px);font-weight:700;letter-spacing:-.01em}
-.u2-read-label{font-size:clamp(12px,2.1vmin,15.5px);color:var(--faint);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.u2-clock{font-size:clamp(52px,11vmin,84px);font-weight:700;letter-spacing:-.02em;line-height:1;text-align:center}
+.u2-date{font-size:clamp(19px,3.6vmin,27px);color:var(--muted);font-weight:600;text-align:center;margin-top:6px}
+.u2-night-name{font-size:clamp(14px,2.4vmin,18px);color:var(--faint);font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;margin:clamp(8px,1.6vmin,12px) 0 clamp(20px,4vmin,32px)}
 .u2-wrap{position:relative;padding-top:30px}
 .u2-bar{display:flex;gap:4px}
-.u2-seg{flex:1;height:clamp(52px,11vmin,76px);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:clamp(13.5px,2.4vmin,18px);text-shadow:0 1px 6px rgba(0,0,0,.4);transition:filter .4s ease}
+.u2-seg{flex:1;height:clamp(64px,13.5vmin,96px);border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:clamp(15px,2.7vmin,20px);text-shadow:0 1px 6px rgba(0,0,0,.4);transition:filter .4s ease}
 .u2-seg.past{filter:saturate(.35) brightness(.72)}
 .u2-seg.now{outline:3px solid #fff;outline-offset:-1px;box-shadow:0 0 0 5px rgba(255,255,255,.22)}
 :root[data-theme="light"] .u2-seg.now{outline-color:#17171a;box-shadow:0 0 0 5px rgba(23,23,26,.18)}
@@ -192,29 +187,40 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 .u2-now:before{content:"";position:absolute;top:25px;left:-1.5px;width:3px;height:calc(100% - 20px);background:#fff;border-radius:2px;box-shadow:0 0 8px rgba(0,0,0,.45)}
 :root[data-theme="light"] .u2-now:before{background:#17171a}
 .u2-now-label{position:absolute;top:0;left:0;transform:translateX(-50%);font-size:clamp(11.5px,2vmin,14.5px);font-weight:800;letter-spacing:.08em;color:var(--text);white-space:nowrap}
-.u2-hours{display:flex;gap:4px;margin-top:6px}
-.u2-hours span{flex:1;text-align:center;font-size:clamp(10.5px,1.8vmin,13px);font-weight:700;color:var(--faint)}
-.u-checks{display:flex;flex-direction:column;gap:clamp(9px,1.8vmin,14px)}
-.u-check{display:flex;align-items:center;gap:clamp(12px,2.4vmin,18px);background:var(--btn);border:1px solid var(--btn-line);border-radius:clamp(13px,2.2vmin,18px);padding:clamp(11px,2.2vmin,17px) clamp(14px,2.6vmin,20px)}
-.u-check-mark{flex:none;font-size:clamp(12px,2vmin,15px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:7px 14px;color:#fff}
-.u-yes{background:hsl(142,62%,34%)}
-.u-no{background:hsl(4,72%,46%)}
-.u-check-text{font-size:clamp(15.5px,2.8vmin,20.5px);line-height:1.3}
+.u2-hours{display:flex;gap:4px;margin-top:7px}
+.u2-hours span{flex:1;text-align:center;font-size:clamp(11px,1.9vmin,13.5px);font-weight:700;color:var(--faint)}
+/* Data trip log */
+#screen-data{overflow:hidden}
+.d-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:clamp(10px,2vmin,15px);padding-bottom:10px;scrollbar-width:thin}
+.d-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.d-title{font-size:clamp(26px,5vmin,38px);font-weight:700;letter-spacing:-.01em}
+.d-clock{font-size:clamp(14px,2.5vmin,18px);color:var(--muted);font-weight:600}
+.d-field{display:flex;flex-direction:column;gap:5px}
+.d-flabel{font-size:clamp(11.5px,2vmin,14px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.d-field input{font:inherit;font-size:clamp(16px,3vmin,20px);color:var(--text);background:var(--btn);border:1px solid var(--btn-line);border-radius:12px;padding:clamp(10px,2vmin,14px) clamp(12px,2.4vmin,16px);outline:none;width:100%}
+.d-field input:focus{border-color:var(--accent)}
+.d-loc.on input{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.d-loc.on .d-flabel{color:var(--accent)}
+.d-chips{display:flex;flex-wrap:wrap;gap:8px}
+.d-chip{font:inherit;font-size:clamp(14px,2.5vmin,17.5px);font-weight:600;color:var(--text);background:var(--btn);border:1px solid var(--btn-line);border-radius:999px;padding:clamp(8px,1.7vmin,12px) clamp(13px,2.6vmin,18px)}
+.d-chip:active{border-color:var(--accent)}
+.d-subs .d-chip{border-style:dashed}
+.d-log{font:inherit;font-size:clamp(17px,3.2vmin,21px);font-weight:700;color:#fff;background:linear-gradient(135deg,#c2261b,#8f130c);border:0;border-radius:14px;padding:clamp(13px,2.6vmin,18px);margin-top:2px}
+.d-saved{font-size:clamp(14px,2.5vmin,17px);font-weight:700;color:#34d399;min-height:1.2em}
+:root[data-theme="light"] .d-saved{color:#059669}
+.d-list{display:flex;flex-direction:column;gap:8px}
+.d-entry{display:flex;align-items:center;gap:12px;background:var(--btn);border:1px solid var(--btn-line);border-radius:12px;padding:10px 14px}
+.d-entry-main{flex:1;min-width:0}
+.d-entry-route{font-size:clamp(14.5px,2.6vmin,17.5px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-entry-meta{font-size:clamp(12px,2.1vmin,14.5px);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-entry-del{flex:none;font:inherit;font-size:18px;color:var(--faint);background:none;border:0;padding:4px 8px}
 @media (max-height:700px){
-.u-cell{min-height:38px}
-.u-mx-cell{min-height:48px}
-.u-tiles{margin-top:14px}
-.u-tile{padding:10px}
-.u2-seg{height:48px}
+.u2-seg{height:56px}
 }
 @media (max-height:560px){
-.u-h{font-size:clamp(24px,5.8vmin,34px);margin-bottom:8px}
-.u-checks{gap:7px}
-.u-check{padding:7px 12px}
-.u-check-text{font-size:14.5px;line-height:1.25}
-.u-caption{margin-top:8px;font-size:12px}
-.u2-seg{height:40px}
-.u2-readouts{margin-bottom:10px}
+.u2-seg{height:46px}
+.u2-clock{font-size:44px}
+.u2-night-name{margin-bottom:10px}
 }
 </style>
 </head>
@@ -224,6 +230,12 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 <button class="settings-btn" id="to-settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span>Settings</span></button>
 <button class="theme-toggle" aria-label="Theme">Light</button>
 <main class="stage">
+
+
+  <button id="home-btn" style="display:none" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg>
+    <span>Home</span>
+  </button>
 
   <section class="screen on" id="screen-bio">
     <div class="kicker">About</div>
@@ -264,6 +276,7 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
       <div class="footer-btns">
         <button class="cta" id="to-contact">More info</button>
         <button class="cta cta-uber" id="to-uber">Uber nights</button>
+          <button class="cta cta-uber" id="to-data">Data</button>
       </div>
       <div class="dots" id="dots"></div>
     </div>
@@ -300,26 +313,13 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 
 
 
+
   <section class="screen" id="screen-uber">
     <button class="back" id="to-bio-3">&lsaquo; Back</button>
     <div class="u-viewport" id="u-viewport">
 
-    <div class="u-slide on">
-      <div class="kicker">Uber Nights · Potsdam, NY</div>
-      <div class="u-title">Is it busy tonight?</div>
-      <div class="u-sub">What 139 weekend nights of driving actually say — Fri &amp; Sat nights, Jan 2022 to Nov 2026.</div>
-      <div class="u-tiles">
-        <div class="u-tile"><span class="u-tile-num pal-sky">139</span><span class="u-tile-label">weekend nights tracked</span></div>
-        <div class="u-tile"><span class="u-tile-num pal-violet">1.75</span><span class="u-tile-label">avg trips per hour online</span></div>
-        <div class="u-tile"><span class="u-tile-num pal-amber">2.55</span><span class="u-tile-label">peak — Saturday, 1 AM</span></div>
-        <div class="u-tile"><span class="u-tile-num pal-green">81%</span><span class="u-tile-label">of rides are local (≤ 3 mi)</span></div>
-      </div>
-      <div class="u-caption">Blue is slow, red is the rush. Swipe or tap the arrows.</div>
-    </div>
-    <div class="u-slide">
-      <div class="kicker">The Weekend Heat Map</div>
-      <div class="u-h">The night heats up late</div>
-      <div class="u-heat">
+    <div class="u-slide bare on">
+      <div class="u-heat u-fill">
 <div class="u-heat-corner"></div>
 <div class="u-heat-h">6 PM</div>
 <div class="u-heat-h">7 PM</div>
@@ -365,85 +365,96 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 <div class="u-cell" style="background:hsl(112,78%,42%)">1.33</div>
 <div class="u-cell" style="background:hsl(146,74%,38%)">0.90</div>
 </div>
-      <div class="u-caption">Trips per hour online, Thu–Sat, 6 PM–3 AM. Everything tilts toward 1 AM — the run-up to the 2 AM bar close. * Too few hours online to rate.</div>
     </div>
-    <div class="u-slide">
-      <div class="kicker">The Shape of the Night</div>
-      <div class="u-h">Two lines, one rush</div>
-      <svg class="u-line" viewBox="0 0 940 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-<polygon points="46,266 46,177 144,232 242,191 339,195 437,159 535,111 633,122 730,36 828,146 926,185 926,266" fill="rgba(56,189,248,.13)"/>
-<line x1="46" y1="266" x2="926" y2="266" class="u-grid"/><text x="38" y="270" class="u-axis" text-anchor="end">0</text><line x1="46" y1="176" x2="926" y2="176" class="u-grid"/><text x="38" y="180" class="u-axis" text-anchor="end">1</text><line x1="46" y1="86" x2="926" y2="86" class="u-grid"/><text x="38" y="90" class="u-axis" text-anchor="end">2</text><text x="46" y="290" class="u-axis" text-anchor="middle">6 PM</text><text x="144" y="290" class="u-axis" text-anchor="middle">7 PM</text><text x="242" y="290" class="u-axis" text-anchor="middle">8 PM</text><text x="339" y="290" class="u-axis" text-anchor="middle">9 PM</text><text x="437" y="290" class="u-axis" text-anchor="middle">10 PM</text><text x="535" y="290" class="u-axis" text-anchor="middle">11 PM</text><text x="633" y="290" class="u-axis" text-anchor="middle">12 AM</text><text x="730" y="290" class="u-axis" text-anchor="middle">1 AM</text><text x="828" y="290" class="u-axis" text-anchor="middle">2 AM</text><text x="926" y="290" class="u-axis" text-anchor="middle">3 AM</text>
-<polyline points="46,149 144,202 242,214 339,195 437,138 535,127 633,143 730,67 828,117 926,226" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="46,177 144,232 242,191 339,195 437,159 535,111 633,122 730,36 828,146 926,185" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="730" cy="36" r="7" fill="#f87171" stroke="#fff" stroke-width="2.5"/>
-<text x="730" y="20" class="u-peak" text-anchor="middle">Sat 1 AM · 2.55</text>
+    <div class="u-slide bare">
+      <svg class="u-line u-fill-svg" viewBox="0 0 940 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<polygon points="48,340 48,194 145,260 243,276 340,252 437,181 535,166 632,186 729,92 827,155 924,290 924,340" fill="rgba(245,158,11,.10)"/>
+<polygon points="48,340 48,229 145,298 243,246 340,252 437,206 535,147 632,160 729,54 827,191 924,239 924,340" fill="rgba(56,189,248,.13)"/>
+<line x1="48" y1="340" x2="924" y2="340" class="u-grid"/><text x="39" y="345" class="u-axis" text-anchor="end">0</text><line x1="48" y1="228" x2="924" y2="228" class="u-grid"/><text x="39" y="233" class="u-axis" text-anchor="end">1</text><line x1="48" y1="116" x2="924" y2="116" class="u-grid"/><text x="39" y="121" class="u-axis" text-anchor="end">2</text><text x="48" y="368" class="u-axis" text-anchor="middle">6 PM</text><text x="145" y="368" class="u-axis" text-anchor="middle">7 PM</text><text x="243" y="368" class="u-axis" text-anchor="middle">8 PM</text><text x="340" y="368" class="u-axis" text-anchor="middle">9 PM</text><text x="437" y="368" class="u-axis" text-anchor="middle">10 PM</text><text x="535" y="368" class="u-axis" text-anchor="middle">11 PM</text><text x="632" y="368" class="u-axis" text-anchor="middle">12 AM</text><text x="729" y="368" class="u-axis" text-anchor="middle">1 AM</text><text x="827" y="368" class="u-axis" text-anchor="middle">2 AM</text><text x="924" y="368" class="u-axis" text-anchor="middle">3 AM</text>
+<g id="u-line-now" style="display:none">
+<line id="u-line-now-line" y1="20" y2="340" stroke="#fff" stroke-width="3"/>
+<text id="u-line-now-label" y="16" text-anchor="middle">NOW</text>
+</g>
+<polyline points="48,194 145,260 243,276 340,252 437,181 535,166 632,186 729,92 827,155 924,290" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="48,229 145,298 243,246 340,252 437,206 535,147 632,160 729,54 827,191 924,239" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="729" cy="54" r="8" fill="#f87171" stroke="#fff" stroke-width="3"/>
+<text x="729" y="36" class="u-peak" text-anchor="middle">Sat 1 AM · 2.55</text>
 </svg>
 <div class="u-legend"><span class="u-leg"><span class="u-leg-dot" style="background:#38bdf8"></span>Saturday</span><span class="u-leg"><span class="u-leg-dot" style="background:#f59e0b"></span>Friday</span></div>
-      <div class="u-caption">Friday and Saturday climb the same hill all night and peak together at 1 AM. Saturday just runs a little hotter.</div>
     </div>
-    <div class="u-slide">
-      <div class="kicker">The Temperature Heat Map</div>
-      <div class="u-h">Cold + spring is the sweet spot</div>
-      <div class="u-matrix">
+    <div class="u-slide bare">
+      <div class="u-matrix u-fill">
 <div class="u-heat-corner"></div>
-<div class="u-heat-h">Below 20°F</div>
-<div class="u-heat-h">20 to 39°F</div>
-<div class="u-heat-h">40 to 59°F</div>
-<div class="u-heat-h">60°F and up</div>
-<div class="u-matrix-rowlabel">Spring semester</div>
+<div class="u-heat-h u-band-h"><svg class="u-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#7dd3fc"><path d="M12 3v18M5 7l14 10M19 7L5 17M12 3l-2 2.2M12 3l2 2.2M12 21l-2-2.2M12 21l2-2.2M5 7l3 .3M5 7l.3 3M19 17l-3-.3M19 17l-.3-3M19 7l-3 .3M19 7l-.3 3M5 17l3-.3M5 17l.3-3"/></svg><span>&lt;20°</span></div>
+<div class="u-heat-h u-band-h"><svg class="u-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#38bdf8"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/></svg><span>20–39°</span></div>
+<div class="u-heat-h u-band-h"><svg class="u-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#fcd34d"><circle cx="8" cy="8" r="2.6"/><path d="M8 2.5v1.4M2.5 8h1.4M4.2 4.2l1 1"/><path d="M10 20h8.2a3.4 3.4 0 0 0 .6-6.7 5 5 0 0 0-9.4 1A3.8 3.8 0 0 0 10 20z"/></svg><span>40–59°</span></div>
+<div class="u-heat-h u-band-h"><svg class="u-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M19.5 4.5l-1.8 1.8M6.3 17.7l-1.8 1.8"/></svg><span>60°+</span></div>
+<div class="u-matrix-rowlabel"><svg class="u-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#f9a8d4"><circle cx="12" cy="7" r="2.4"/><circle cx="16.8" cy="10.5" r="2.4"/><circle cx="15" cy="15.8" r="2.4"/><circle cx="9" cy="15.8" r="2.4"/><circle cx="7.2" cy="10.5" r="2.4"/><circle cx="12" cy="11.6" r="1.5" fill="currentColor"/></svg><span>Spring semester</span></div>
 <div class="u-mx-cell" style="background:hsl(58,85%,49%)"><span class="u-mx-val">2.04</span><span class="u-mx-n">17 nights</span></div>
 <div class="u-mx-cell" style="background:hsl(31,88%,52%)"><span class="u-mx-val">2.39</span><span class="u-mx-n">32 nights</span></div>
 <div class="u-mx-cell" style="background:hsl(85,81%,46%)"><span class="u-mx-val">1.69</span><span class="u-mx-n">11 nights</span></div>
 <div class="u-mx-cell u-cell-dim"><span class="u-mx-val">—</span><span class="u-mx-n">no nights</span></div>
-<div class="u-matrix-rowlabel">Fall semester</div>
+<div class="u-matrix-rowlabel"><svg class="u-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#fb923c"><path d="M5 19C5 10 12 4 20 4c0 8-5 15-14 15z"/><path d="M5 19C8 14 12 10 17 7"/></svg><span>Fall semester</span></div>
 <div class="u-mx-cell u-cell-dim"><span class="u-mx-val">3.67*</span><span class="u-mx-n">1 night only</span></div>
 <div class="u-mx-cell" style="background:hsl(53,85%,49%)"><span class="u-mx-val">2.11</span><span class="u-mx-n">13 nights</span></div>
 <div class="u-mx-cell" style="background:hsl(139,74%,39%)"><span class="u-mx-val">0.98</span><span class="u-mx-n">27 nights</span></div>
 <div class="u-mx-cell" style="background:hsl(149,73%,38%)"><span class="u-mx-val">0.86</span><span class="u-mx-n">8 nights</span></div>
-<div class="u-matrix-rowlabel">Breaks and summer</div>
+<div class="u-matrix-rowlabel"><svg class="u-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M19.5 4.5l-1.8 1.8M6.3 17.7l-1.8 1.8"/></svg><span>Breaks and summer</span></div>
 <div class="u-mx-cell" style="background:hsl(112,78%,42%)"><span class="u-mx-val">1.34</span><span class="u-mx-n">4 nights</span></div>
 <div class="u-mx-cell" style="background:hsl(64,84%,48%)"><span class="u-mx-val">1.96</span><span class="u-mx-n">9 nights</span></div>
 <div class="u-mx-cell" style="background:hsl(137,75%,39%)"><span class="u-mx-val">1.01</span><span class="u-mx-n">7 nights</span></div>
 <div class="u-mx-cell" style="background:hsl(139,74%,39%)"><span class="u-mx-val">0.98</span><span class="u-mx-n">10 nights</span></div>
 </div>
-      <div class="u-caption">Trips per hour by school period and temperature (10 PM–2 AM average). At the same temperature the semesters run close — part of spring's lead is colder nights. Cold vs warm overall: 2.4× busier. * One night only.</div>
     </div>
     <div class="u-slide">
-      <div class="kicker">Tonight, Live</div>
-      <div class="u-h" id="u2-night-title">Tonight</div>
-      <div class="u2-readouts">
-        <div class="u2-read"><span class="u2-read-num" id="u2-now-num">–</span><span class="u2-read-label" id="u2-now-label">right now</span></div>
-        <div class="u2-read"><span class="u2-read-num" id="u2-peak-num">–</span><span class="u2-read-label" id="u2-peak-label">peak ahead</span></div>
-        <div class="u2-read"><span class="u2-read-num" id="u2-prog-num">–</span><span class="u2-read-label">of the night gone</span></div>
-      </div>
+      <div class="u2-clock" id="u2-clock">--:--</div>
+      <div class="u2-date" id="u2-date"></div>
+      <div class="u2-night-name" id="u2-night-title"></div>
       <div class="u2-wrap">
         <div class="u2-bar" id="u2-bar"></div>
         <div class="u2-now" id="u2-now"><span class="u2-now-label" id="u2-now-time">NOW</span></div>
       </div>
       <div class="u2-hours" id="u2-hours"></div>
-      <div class="u-caption" id="u2-caption">Tonight's hours, colored by how busy they usually run.</div>
-    </div>
-    <div class="u-slide">
-      <div class="kicker">The Verdict</div>
-      <div class="u-h">So — is it busy tonight?</div>
-      <div class="u-checks">
-        <div class="u-check"><span class="u-check-mark u-yes">Busy</span><span class="u-check-text">Friday or Saturday, after 11 PM — you're in the rush window</span></div>
-        <div class="u-check"><span class="u-check-mark u-yes">Busy</span><span class="u-check-text">Classes in session, spring semester — peak season in Potsdam</span></div>
-        <div class="u-check"><span class="u-check-mark u-yes">Busy</span><span class="u-check-text">Below 40° out — cold nights push everyone into a car</span></div>
-        <div class="u-check"><span class="u-check-mark u-no">Slow</span><span class="u-check-text">Summer or a school break, warm evening — expect a quiet night</span></div>
-      </div>
-      <div class="u-caption">Source: JD's Uber driver data, 139 Fri/Sat nights, Jan 2022–Nov 2026 · Weather: Open-Meteo, Potsdam NY · Aggregated counts only — no rider details.</div>
     </div>
 
     </div>
     <div class="u-footer">
       <button class="u-arrow" id="u-prev" aria-label="Previous slide">&lsaquo;</button>
       <div class="dots u-dots" id="u-dots"></div>
-      <div class="u-count" id="u-count">1 / 6</div>
+      <div class="u-count" id="u-count">1 / 4</div>
       <button class="u-arrow" id="u-next" aria-label="Next slide">&rsaquo;</button>
     </div>
   </section>
 
+
+
+
+  <section class="screen" id="screen-data">
+    <button class="back" id="to-bio-4">&lsaquo; Back</button>
+    <div class="d-scroll">
+      <div class="d-head">
+        <span class="d-title">Trip log</span>
+        <span class="d-clock" id="d-clock"></span>
+      </div>
+      <label class="d-field"><span class="d-flabel">First name</span>
+        <input id="d-name" type="text" placeholder="First name" autocomplete="off">
+      </label>
+      <label class="d-field d-loc on" id="d-pickup-wrap"><span class="d-flabel">Pickup</span>
+        <input id="d-pickup" type="text" placeholder="Pickup location" autocomplete="off">
+      </label>
+      <label class="d-field d-loc" id="d-dropoff-wrap"><span class="d-flabel">Drop-off</span>
+        <input id="d-dropoff" type="text" placeholder="Drop-off location" autocomplete="off">
+      </label>
+      <div class="d-chips" id="d-chips"></div>
+      <div class="d-chips d-subs" id="d-subs" style="display:none"></div>
+      <label class="d-field"><span class="d-flabel">Remarks</span>
+        <input id="d-remarks" type="text" placeholder="Fare, tip, wait time, group size, anything worth noting" autocomplete="off">
+      </label>
+      <button class="d-log" id="d-log">Log trip</button>
+      <div class="d-saved" id="d-saved"></div>
+      <div class="d-list" id="d-list"></div>
+    </div>
+  </section>
 
   <section class="screen" id="screen-settings">
     <button class="back" id="to-bio-2">&lsaquo; Back</button>
@@ -527,6 +538,8 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
   var bio=document.getElementById('screen-bio');
   var contact=document.getElementById('screen-contact');
   var uberEl=document.getElementById('screen-uber');
+  var dataEl=document.getElementById('screen-data');
+  var homeBtn=document.getElementById('home-btn');
   var settings=document.getElementById('screen-settings');
 
   var factEls=document.querySelectorAll('#facts .fact');
@@ -582,13 +595,19 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
     contact.classList.toggle('on',which==='contact');
     settings.classList.toggle('on',which==='settings');
     uber.classList.toggle('on',which==='uber');
+    dataEl.classList.toggle('on',which==='data');
+    homeBtn.style.display=(which==='bio')?'none':'flex';
     if(which==='bio'){closeAll(null);clearReset();restartCycle();}
     if(which==='uber'){clearReset();restartUberCycle();}
+    if(which==='data'){clearReset();}
   }
   document.getElementById('to-contact').addEventListener('click',function(){showScreen('contact');armReset();});
   document.getElementById('to-bio').addEventListener('click',function(){showScreen('bio');});
   document.getElementById('to-settings').addEventListener('click',function(){showScreen('settings');armReset();});
   document.getElementById('to-uber').addEventListener('click',function(){showScreen('uber');});
+  document.getElementById('to-data').addEventListener('click',function(){showScreen('data');});
+  document.getElementById('to-bio-4').addEventListener('click',function(){showScreen('bio');});
+  homeBtn.addEventListener('click',function(){showScreen('bio');});
   document.getElementById('to-bio-3').addEventListener('click',function(){showScreen('bio');});
   document.getElementById('to-bio-2').addEventListener('click',function(){showScreen('bio');});
 
@@ -642,6 +661,7 @@ body{background:var(--bg-base);background-color:#060607;color:var(--text);height
 
 var uber=uberEl;
   var UBER_HEAT={"Thu": [{"h": 18, "label": "6 PM", "v": 0.342, "color": "hsl(189,68%,33%)"}, {"h": 19, "label": "7 PM", "v": 0.383, "color": "hsl(186,69%,34%)"}, {"h": 20, "label": "8 PM", "v": 0.621, "color": "hsl(167,71%,36%)"}, {"h": 21, "label": "9 PM", "v": 0.576, "color": "hsl(171,71%,35%)"}, {"h": 22, "label": "10 PM", "v": 0.72, "color": "hsl(160,72%,37%)"}, {"h": 23, "label": "11 PM", "v": 0.833, "color": "hsl(151,73%,38%)"}, {"h": 0, "label": "12 AM", "v": 1.069, "color": "hsl(133,75%,40%)"}, {"h": 1, "label": "1 AM", "v": 1.216, "color": "hsl(121,77%,41%)"}, {"h": 2, "label": "2 AM", "v": 0.242, "color": "hsl(196,67%,32%)"}, {"h": 3, "label": "3 AM", "v": 0.0, "color": "hsl(215,65%,30%)"}], "Fri": [{"h": 18, "label": "6 PM", "v": 1.305, "color": "hsl(115,78%,42%)"}, {"h": 19, "label": "7 PM", "v": 0.714, "color": "hsl(160,72%,37%)"}, {"h": 20, "label": "8 PM", "v": 0.575, "color": "hsl(171,71%,35%)"}, {"h": 21, "label": "9 PM", "v": 0.789, "color": "hsl(154,73%,37%)"}, {"h": 22, "label": "10 PM", "v": 1.42, "color": "hsl(106,79%,43%)"}, {"h": 23, "label": "11 PM", "v": 1.548, "color": "hsl(96,80%,44%)"}, {"h": 0, "label": "12 AM", "v": 1.371, "color": "hsl(110,78%,43%)"}, {"h": 1, "label": "1 AM", "v": 2.209, "color": "hsl(45,86%,50%)"}, {"h": 2, "label": "2 AM", "v": 1.654, "color": "hsl(88,81%,45%)"}, {"h": 3, "label": "3 AM", "v": 0.444, "color": "hsl(181,69%,34%)"}], "Sat": [{"h": 18, "label": "6 PM", "v": 0.989, "color": "hsl(139,75%,39%)"}, {"h": 19, "label": "7 PM", "v": 0.374, "color": "hsl(186,69%,33%)"}, {"h": 20, "label": "8 PM", "v": 0.836, "color": "hsl(151,73%,38%)"}, {"h": 21, "label": "9 PM", "v": 0.787, "color": "hsl(154,73%,37%)"}, {"h": 22, "label": "10 PM", "v": 1.193, "color": "hsl(123,76%,41%)"}, {"h": 23, "label": "11 PM", "v": 1.723, "color": "hsl(82,82%,46%)"}, {"h": 0, "label": "12 AM", "v": 1.601, "color": "hsl(92,80%,45%)"}, {"h": 1, "label": "1 AM", "v": 2.554, "color": "hsl(19,90%,54%)"}, {"h": 2, "label": "2 AM", "v": 1.333, "color": "hsl(112,78%,42%)"}, {"h": 3, "label": "3 AM", "v": 0.901, "color": "hsl(146,74%,38%)"}]};
+  var LINE_GEO={W:940,H:380,PL:48,PR:16,PT:26,PB:40};
   var uSlides=document.querySelectorAll('#u-viewport .u-slide');
   var uDotsWrap=document.getElementById('u-dots');
   var uCount=document.getElementById('u-count');
@@ -660,6 +680,7 @@ var uber=uberEl;
     uDots.forEach(function(d,j){d.classList.toggle('on',j===uCur);});
     if(uCount){uCount.textContent=(uCur+1)+' / '+uSlides.length;}
     if(uSlides[uCur]&&uSlides[uCur].querySelector('#u2-bar')){renderTonight();}
+    if(uSlides[uCur]&&uSlides[uCur].querySelector('#u-line-now')){renderLineNow();}
   }
   function restartUberCycle(){
     if(uTimer){clearTimeout(uTimer);}
@@ -690,27 +711,44 @@ var uber=uberEl;
     var h=d.getHours(),m=d.getMinutes(),ap=h>=12?'PM':'AM';h=h%12;if(h===0){h=12;}
     return h+':'+(m<10?'0':'')+m+' '+ap;
   }
+  function nightMins(d){
+    var mins=d.getHours()*60+d.getMinutes();
+    if(mins<360){mins+=1440;}
+    return mins;
+  }
+  function renderLineNow(){
+    var g=document.getElementById('u-line-now');
+    if(!g){return;}
+    var now=new Date(), nm=nightMins(now), start=1080, end=1620;
+    if(nm<start||nm>end){g.style.display='none';return;}
+    var x=LINE_GEO.PL+(nm-start)/(end-start)*(LINE_GEO.W-LINE_GEO.PL-LINE_GEO.PR);
+    g.style.display='block';
+    var line=document.getElementById('u-line-now-line');
+    line.setAttribute('x1',x);line.setAttribute('x2',x);
+    var lbl=document.getElementById('u-line-now-label');
+    lbl.setAttribute('x',x);
+    lbl.textContent='NOW · '+fmtClock(now);
+  }
   function renderTonight(){
     var bar=document.getElementById('u2-bar');
     if(!bar){return;}
     var now=new Date();
-    var day=now.getDay(); // 0 Sun .. 6 Sat
+    document.getElementById('u2-clock').textContent=fmtClock(now);
+    document.getElementById('u2-date').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    var day=now.getDay();
     var mins=now.getHours()*60+now.getMinutes();
-    // night-of: before 6 AM belongs to the previous evening
     var nightDay=day, nm=mins;
     if(mins<360){nightDay=(day+6)%7;nm=mins+1440;}
-    var NAMES={4:'Thursday',5:'Friday',6:'Saturday'};
+    var NAMES={4:'Thursday night',5:'Friday night',6:'Saturday night'};
     var KEYS={4:'Thu',5:'Fri',6:'Sat'};
-    var target=null, preview=false;
-    if(nightDay===4||nightDay===5||nightDay===6){target=NAMES[nightDay];}
-    else{target='Friday';preview=true;}
+    var preview=!(nightDay===4||nightDay===5||nightDay===6);
     var rows=UBER_HEAT[preview?'Fri':KEYS[nightDay]];
-    document.getElementById('u2-night-title').textContent=(preview?'Coming up: Friday night':target+' night')+' — live';
+    document.getElementById('u2-night-title').textContent=preview?'Next up · Friday night':NAMES[nightDay];
     bar.innerHTML='';
     var hoursEl=document.getElementById('u2-hours');
     hoursEl.innerHTML='';
-    var start=1080, end=1620; // 6 PM .. 3 AM in night minutes
-    rows.forEach(function(r,i){
+    var start=1080, end=1620;
+    rows.forEach(function(r){
       var seg=document.createElement('div');
       seg.className='u2-seg';
       seg.style.background=r.color;
@@ -722,7 +760,6 @@ var uber=uberEl;
     });
     var segs=bar.children;
     var nowEl=document.getElementById('u2-now');
-    var inWindow=nm>=start&&nm<end;
     var curIdx=-1;
     if(nm>=start){curIdx=Math.min(9,Math.floor((nm-start)/60));}
     for(var i=0;i<segs.length;i++){
@@ -739,43 +776,105 @@ var uber=uberEl;
       nowEl.style.left=((nm-start)/(end-start)*100)+'%';
     }
     document.getElementById('u2-now-time').textContent='NOW · '+fmtClock(now);
-    var nowNum=document.getElementById('u2-now-num'),nowLbl=document.getElementById('u2-now-label');
-    var peakNum=document.getElementById('u2-peak-num'),peakLbl=document.getElementById('u2-peak-label');
-    var progNum=document.getElementById('u2-prog-num');
-    if(preview){
-      nowNum.textContent='—';
-      nowLbl.textContent='not a weekend night';
-      progNum.textContent='—';
-    }else if(nm<start){
-      nowNum.textContent=rows[0].v.toFixed(2);
-      nowLbl.textContent='at 6 PM, when it starts';
-      progNum.textContent='0%';
-    }else if(nm>=end){
-      nowNum.textContent='—';
-      nowLbl.textContent='the night is over';
-      progNum.textContent='100%';
-    }else{
-      nowNum.textContent=rows[curIdx].v.toFixed(2);
-      nowLbl.textContent='trips/hr right now ('+rows[curIdx].label+')';
-      progNum.textContent=Math.round((nm-start)/(end-start)*100)+'%';
-    }
-    var pk=null;
-    rows.forEach(function(r,i){
-      if(preview||(i>=Math.max(curIdx,0))){if(!pk||r.v>pk.v){pk=r;}}
-    });
-    if(pk&&nm<end){
-      peakNum.textContent=pk.v.toFixed(2);
-      peakLbl.textContent=(preview||nm<start||pk===rows[curIdx])?'peak of the night · '+pk.label:'peak still ahead · '+pk.label;
-    }else{
-      peakNum.textContent='—';
-      peakLbl.textContent='peak has passed';
-    }
-    document.getElementById('u2-caption').textContent=preview
-      ? 'Weekend nights are when it happens — this is the coming Friday, hour by hour.'
-      : 'Tonight hour by hour, colored by how busy each hour usually runs. Dimmed hours are behind you.';
   }
   renderTonight();
-  setInterval(function(){if(uber.classList.contains('on')){renderTonight();}},30000);
+  renderLineNow();
+  setInterval(function(){
+    renderLineNow();
+    if(uber.classList.contains('on')){renderTonight();}
+    var dc=document.getElementById('d-clock');
+    if(dc&&dataEl.classList.contains('on')){dc.textContent=fmtClock(new Date())+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
+  },30000);
+
+  /* ---- Data: trip log ---- */
+  var LOG_KEY='tesla-trip-log-v1';
+  var LOCS=[
+    {name:'Clarkson',subs:['Main','Woodstock','Townhouse','The Quad','The Pit']},
+    {name:'SUNY Potsdam',subs:['Main','Bowman','Townhouses','Lehman']},
+    {name:'St. Lawrence'},
+    {name:'SUNY Canton'},
+    {name:'Potsdam'},
+    {name:'Canton'},
+    {name:"Maxfield's"},
+    {name:"Duff's"}
+  ];
+  var dName=document.getElementById('d-name'),
+      dPickup=document.getElementById('d-pickup'),
+      dDrop=document.getElementById('d-dropoff'),
+      dRemarks=document.getElementById('d-remarks'),
+      dChips=document.getElementById('d-chips'),
+      dSubs=document.getElementById('d-subs'),
+      dSaved=document.getElementById('d-saved'),
+      dList=document.getElementById('d-list'),
+      activeLoc='pickup';
+  function activeInput(){return activeLoc==='pickup'?dPickup:dDrop;}
+  function markActive(){
+    document.getElementById('d-pickup-wrap').classList.toggle('on',activeLoc==='pickup');
+    document.getElementById('d-dropoff-wrap').classList.toggle('on',activeLoc==='dropoff');
+  }
+  dPickup.addEventListener('focus',function(){activeLoc='pickup';markActive();});
+  dDrop.addEventListener('focus',function(){activeLoc='dropoff';markActive();});
+  function hideSubs(){dSubs.style.display='none';dSubs.innerHTML='';}
+  LOCS.forEach(function(loc){
+    var b=document.createElement('button');
+    b.className='d-chip';b.type='button';b.textContent=loc.name;
+    b.addEventListener('click',function(){
+      activeInput().value=loc.name;
+      if(loc.subs){
+        dSubs.innerHTML='';
+        loc.subs.forEach(function(s){
+          var sb=document.createElement('button');
+          sb.className='d-chip';sb.type='button';sb.textContent=s;
+          sb.addEventListener('click',function(){activeInput().value=loc.name+' — '+s;});
+          dSubs.appendChild(sb);
+        });
+        dSubs.style.display='flex';
+      }else{hideSubs();}
+    });
+    dChips.appendChild(b);
+  });
+  function loadLog(){
+    try{return JSON.parse(localStorage.getItem(LOG_KEY)||'[]');}catch(e){return [];}
+  }
+  function saveLog(entries){
+    try{localStorage.setItem(LOG_KEY,JSON.stringify(entries));}catch(e){}
+  }
+  function fmtWhen(ts){
+    var d=new Date(ts);
+    return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' · '+fmtClock(d);
+  }
+  function renderLog(){
+    var entries=loadLog();
+    dList.innerHTML='';
+    entries.slice(0,8).forEach(function(en,idx){
+      var row=document.createElement('div');row.className='d-entry';
+      var main=document.createElement('div');main.className='d-entry-main';
+      var route=document.createElement('div');route.className='d-entry-route';
+      route.textContent=(en.pickup||'?')+'  →  '+(en.dropoff||'?');
+      var meta=document.createElement('div');meta.className='d-entry-meta';
+      meta.textContent=fmtWhen(en.ts)+(en.name?' · '+en.name:'')+(en.remarks?' · '+en.remarks:'');
+      main.appendChild(route);main.appendChild(meta);
+      var del=document.createElement('button');del.className='d-entry-del';del.type='button';del.textContent='✕';
+      del.setAttribute('aria-label','Delete entry');
+      del.addEventListener('click',function(){
+        var all=loadLog();all.splice(idx,1);saveLog(all);renderLog();
+      });
+      row.appendChild(main);row.appendChild(del);
+      dList.appendChild(row);
+    });
+  }
+  document.getElementById('d-log').addEventListener('click',function(){
+    var entry={ts:Date.now(),name:dName.value.trim(),pickup:dPickup.value.trim(),dropoff:dDrop.value.trim(),remarks:dRemarks.value.trim()};
+    if(!entry.pickup&&!entry.dropoff){dSaved.textContent='Add a pickup or drop-off first.';return;}
+    var all=loadLog();all.unshift(entry);saveLog(all);
+    dSaved.textContent='Logged · '+fmtWhen(entry.ts);
+    dName.value='';dPickup.value='';dDrop.value='';dRemarks.value='';
+    activeLoc='pickup';markActive();hideSubs();
+    renderLog();
+  });
+  document.getElementById('d-clock').textContent=fmtClock(new Date())+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  renderLog();
+  markActive();
 
   var h=(window.location.hash||'').toLowerCase();
   var fm=h.match(/^#f(\d{1,2})$/);
@@ -789,6 +888,7 @@ var uber=uberEl;
   }
   if(h==='#settings'){showScreen('settings');armReset();}
   if(h==='#uber'){showScreen('uber');}
+  if(h==='#data'){showScreen('data');}
 })();
 </script>
 </body>
